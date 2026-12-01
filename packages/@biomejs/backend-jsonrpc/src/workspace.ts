@@ -3074,10 +3074,20 @@ export interface Nursery {
 	 */
 	noConstantComparisons?: NoConstantComparisonsConfiguration;
 	/**
+	 * Disallow loading every result of a Convex database query with .collect().
+	 * See https://biomejs.dev/linter/rules/no-convex-collect-in-query
+	 */
+	noConvexCollectInQuery?: NoConvexCollectInQueryConfiguration;
+	/**
 	 * Disallow Convex database indexes whose fields are the first fields of another index on the same table.
 	 * See https://biomejs.dev/linter/rules/no-convex-duplicate-indexes
 	 */
 	noConvexDuplicateIndexes?: NoConvexDuplicateIndexesConfiguration;
+	/**
+	 * Require the object syntax when registering Convex queries, mutations, and actions.
+	 * See https://biomejs.dev/linter/rules/no-convex-old-registered-function-syntax
+	 */
+	noConvexOldRegisteredFunctionSyntax?: NoConvexOldRegisteredFunctionSyntaxConfiguration;
 	/**
 	 * Disallow process.env in Convex functions.
 	 * See https://biomejs.dev/linter/rules/no-convex-process-env
@@ -3089,10 +3099,20 @@ export interface Nursery {
 	 */
 	noConvexQueryFilter?: NoConvexQueryFilterConfiguration;
 	/**
+	 * Disallow reading the current time or generating random values in Convex queries.
+	 * See https://biomejs.dev/linter/rules/no-convex-time-or-random-in-queries
+	 */
+	noConvexTimeOrRandomInQueries?: NoConvexTimeOrRandomInQueriesConfiguration;
+	/**
 	 * Disallow scheduling Convex cron jobs at the start of the hour.
 	 * See https://biomejs.dev/linter/rules/no-convex-top-of-hour-crons
 	 */
 	noConvexTopOfHourCrons?: NoConvexTopOfHourCronsConfiguration;
+	/**
+	 * Disallow importing Node.js runtime files from Convex runtime files.
+	 * See https://biomejs.dev/linter/rules/no-convex-wrong-runtime-imports
+	 */
+	noConvexWrongRuntimeImports?: NoConvexWrongRuntimeImportsConfiguration;
 	/**
 	 * Disallow names that start or end with an underscore.
 	 * See https://biomejs.dev/linter/rules/no-dangling-underscore
@@ -3989,6 +4009,11 @@ export interface Nursery {
 	 */
 	noVueRestrictedCallAfterAwait?: NoVueRestrictedCallAfterAwaitConfiguration;
 	/**
+	 * Disallow configured options in Vue components.
+	 * See https://biomejs.dev/linter/rules/no-vue-restricted-component-options
+	 */
+	noVueRestrictedComponentOptions?: NoVueRestrictedComponentOptionsConfiguration;
+	/**
 	 * Disallow configured event listeners in v-on directives.
 	 * See https://biomejs.dev/linter/rules/no-vue-restricted-v-on
 	 */
@@ -4273,6 +4298,16 @@ export interface Nursery {
 	 * See https://biomejs.dev/linter/rules/use-convex-access-control
 	 */
 	useConvexAccessControl?: UseConvexAccessControlConfiguration;
+	/**
+	 * Require an args validator in Convex queries, mutations, and actions.
+	 * See https://biomejs.dev/linter/rules/use-convex-args-validator
+	 */
+	useConvexArgsValidator?: UseConvexArgsValidatorConfiguration;
+	/**
+	 * Require the table name as the first argument of Convex database calls.
+	 * See https://biomejs.dev/linter/rules/use-convex-explicit-table-ids
+	 */
+	useConvexExplicitTableIds?: UseConvexExplicitTableIdsConfiguration;
 	/**
 	 * Require passing an imported function as a test suite title instead of a string with its name.
 	 * See https://biomejs.dev/linter/rules/use-describe-function-title
@@ -7086,18 +7121,30 @@ export type NoConsoleSpacesConfiguration =
 export type NoConstantComparisonsConfiguration =
 	| RulePlainConfiguration
 	| RuleWithNoConstantComparisonsOptions;
+export type NoConvexCollectInQueryConfiguration =
+	| RulePlainConfiguration
+	| RuleWithNoConvexCollectInQueryOptions;
 export type NoConvexDuplicateIndexesConfiguration =
 	| RulePlainConfiguration
 	| RuleWithNoConvexDuplicateIndexesOptions;
+export type NoConvexOldRegisteredFunctionSyntaxConfiguration =
+	| RulePlainConfiguration
+	| RuleWithNoConvexOldRegisteredFunctionSyntaxOptions;
 export type NoConvexProcessEnvConfiguration =
 	| RulePlainConfiguration
 	| RuleWithNoConvexProcessEnvOptions;
 export type NoConvexQueryFilterConfiguration =
 	| RulePlainConfiguration
 	| RuleWithNoConvexQueryFilterOptions;
+export type NoConvexTimeOrRandomInQueriesConfiguration =
+	| RulePlainConfiguration
+	| RuleWithNoConvexTimeOrRandomInQueriesOptions;
 export type NoConvexTopOfHourCronsConfiguration =
 	| RulePlainConfiguration
 	| RuleWithNoConvexTopOfHourCronsOptions;
+export type NoConvexWrongRuntimeImportsConfiguration =
+	| RulePlainConfiguration
+	| RuleWithNoConvexWrongRuntimeImportsOptions;
 export type NoDanglingUnderscoreConfiguration =
 	| RulePlainConfiguration
 	| RuleWithNoDanglingUnderscoreOptions;
@@ -7635,6 +7682,9 @@ export type NoVueRequiredPropWithDefaultConfiguration =
 export type NoVueRestrictedCallAfterAwaitConfiguration =
 	| RulePlainConfiguration
 	| RuleWithNoVueRestrictedCallAfterAwaitOptions;
+export type NoVueRestrictedComponentOptionsConfiguration =
+	| RulePlainConfiguration
+	| RuleWithNoVueRestrictedComponentOptionsOptions;
 export type NoVueRestrictedVOnConfiguration =
 	| RulePlainConfiguration
 	| RuleWithNoVueRestrictedVOnOptions;
@@ -7806,6 +7856,12 @@ export type UseControlLabelConfiguration =
 export type UseConvexAccessControlConfiguration =
 	| RulePlainConfiguration
 	| RuleWithUseConvexAccessControlOptions;
+export type UseConvexArgsValidatorConfiguration =
+	| RulePlainConfiguration
+	| RuleWithUseConvexArgsValidatorOptions;
+export type UseConvexExplicitTableIdsConfiguration =
+	| RulePlainConfiguration
+	| RuleWithUseConvexExplicitTableIdsOptions;
 export type UseDescribeFunctionTitleConfiguration =
 	| RulePlainConfiguration
 	| RuleWithUseDescribeFunctionTitleOptions;
@@ -10358,9 +10414,21 @@ export interface RuleWithNoConstantComparisonsOptions {
 	level: RulePlainConfiguration;
 	options?: NoConstantComparisonsOptions;
 }
+export interface RuleWithNoConvexCollectInQueryOptions {
+	level: RulePlainConfiguration;
+	options?: NoConvexCollectInQueryOptions;
+}
 export interface RuleWithNoConvexDuplicateIndexesOptions {
 	level: RulePlainConfiguration;
 	options?: NoConvexDuplicateIndexesOptions;
+}
+export interface RuleWithNoConvexOldRegisteredFunctionSyntaxOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: NoConvexOldRegisteredFunctionSyntaxOptions;
 }
 export interface RuleWithNoConvexProcessEnvOptions {
 	/**
@@ -10374,9 +10442,17 @@ export interface RuleWithNoConvexQueryFilterOptions {
 	level: RulePlainConfiguration;
 	options?: NoConvexQueryFilterOptions;
 }
+export interface RuleWithNoConvexTimeOrRandomInQueriesOptions {
+	level: RulePlainConfiguration;
+	options?: NoConvexTimeOrRandomInQueriesOptions;
+}
 export interface RuleWithNoConvexTopOfHourCronsOptions {
 	level: RulePlainConfiguration;
 	options?: NoConvexTopOfHourCronsOptions;
+}
+export interface RuleWithNoConvexWrongRuntimeImportsOptions {
+	level: RulePlainConfiguration;
+	options?: NoConvexWrongRuntimeImportsOptions;
 }
 export interface RuleWithNoDanglingUnderscoreOptions {
 	level: RulePlainConfiguration;
@@ -11310,6 +11386,10 @@ export interface RuleWithNoVueRestrictedCallAfterAwaitOptions {
 	level: RulePlainConfiguration;
 	options?: NoVueRestrictedCallAfterAwaitOptions;
 }
+export interface RuleWithNoVueRestrictedComponentOptionsOptions {
+	level: RulePlainConfiguration;
+	options?: NoVueRestrictedComponentOptionsOptions;
+}
 export interface RuleWithNoVueRestrictedVOnOptions {
 	level: RulePlainConfiguration;
 	options?: NoVueRestrictedVOnOptions;
@@ -11613,6 +11693,18 @@ export interface RuleWithUseControlLabelOptions {
 export interface RuleWithUseConvexAccessControlOptions {
 	level: RulePlainConfiguration;
 	options?: UseConvexAccessControlOptions;
+}
+export interface RuleWithUseConvexArgsValidatorOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: UseConvexArgsValidatorOptions;
+}
+export interface RuleWithUseConvexExplicitTableIdsOptions {
+	level: RulePlainConfiguration;
+	options?: UseConvexExplicitTableIdsOptions;
 }
 export interface RuleWithUseDescribeFunctionTitleOptions {
 	/**
@@ -14296,10 +14388,14 @@ export type NoChainedComparisonOptions = {};
 export type NoConfusingArraySpliceOptions = {};
 export type NoConsoleSpacesOptions = {};
 export type NoConstantComparisonsOptions = {};
+export type NoConvexCollectInQueryOptions = {};
 export type NoConvexDuplicateIndexesOptions = {};
+export type NoConvexOldRegisteredFunctionSyntaxOptions = {};
 export type NoConvexProcessEnvOptions = {};
 export type NoConvexQueryFilterOptions = {};
+export type NoConvexTimeOrRandomInQueriesOptions = {};
 export type NoConvexTopOfHourCronsOptions = {};
+export type NoConvexWrongRuntimeImportsOptions = {};
 export type NoDanglingUnderscoreOptions = {};
 export type NoDisabledAttributeOptions = {};
 export type NoDoubleComparisonOptions = {};
@@ -14779,6 +14875,12 @@ export interface NoVueRestrictedCallAfterAwaitOptions {
 	 */
 	functions?: RestrictedFunction[];
 }
+export interface NoVueRestrictedComponentOptionsOptions {
+	/**
+	 * Component options that must not be used. Defaults to an empty list.
+	 */
+	componentOptions?: RestrictedComponentOption[];
+}
 export interface NoVueRestrictedVOnOptions {
 	/**
 	 * Event listeners to restrict.
@@ -14996,6 +15098,15 @@ export interface UseConvexAccessControlOptions {
 	 */
 	prefixes?: string[];
 }
+export interface UseConvexArgsValidatorOptions {
+	/**
+	 * Allow Convex functions without an `args` validator when their handler doesn't take an
+	 * arguments parameter.
+	 * Disabled by default.
+	 */
+	ignoreUnusedArguments?: boolean;
+}
+export type UseConvexExplicitTableIdsOptions = {};
 export type UseDescribeFunctionTitleOptions = {};
 export type UseDisposablesOptions = {};
 export interface UseEarlyContinueOptions {
@@ -16292,6 +16403,13 @@ export interface RestrictedFunction {
 	 */
 	path?: RestrictedFunctionPath;
 }
+/**
+ * A component option that must not be used: either its path alone, or its
+ * path with a custom message.
+ */
+export type RestrictedComponentOption =
+	| ComponentOptionPath
+	| RestrictedComponentOptionWithMessage;
 export interface RestrictedVOnListener {
 	/**
 	 * The element or component name the entry applies to, such as `"MyButton"`.
@@ -16489,6 +16607,21 @@ export interface TailwindRestrictionOptions {
 }
 export type TailwindAllowedComponents = string | string[];
 export type RestrictedFunctionPath = string | string[];
+/**
+ * The name of a component option, or the list of property names that leads
+ * to it. The name `*` matches any property.
+ */
+export type ComponentOptionPath = string | string[];
+export interface RestrictedComponentOptionWithMessage {
+	/**
+	 * The message to show in place of the default message.
+	 */
+	message?: string;
+	/**
+	 * The name of the option, or the list of property names that leads to it.
+	 */
+	name: ComponentOptionPath;
+}
 export interface PathOptions {
 	/**
 	 * Names of the exported members that allowed to be not be used.
@@ -16913,10 +17046,14 @@ export type Category =
 	| "lint/nursery/noConfusingArraySplice"
 	| "lint/nursery/noConsoleSpaces"
 	| "lint/nursery/noConstantComparisons"
+	| "lint/nursery/noConvexCollectInQuery"
 	| "lint/nursery/noConvexDuplicateIndexes"
+	| "lint/nursery/noConvexOldRegisteredFunctionSyntax"
 	| "lint/nursery/noConvexProcessEnv"
 	| "lint/nursery/noConvexQueryFilter"
+	| "lint/nursery/noConvexTimeOrRandomInQueries"
 	| "lint/nursery/noConvexTopOfHourCrons"
+	| "lint/nursery/noConvexWrongRuntimeImports"
 	| "lint/nursery/noDanglingUnderscore"
 	| "lint/nursery/noDisabledAttribute"
 	| "lint/nursery/noDoubleComparison"
@@ -17085,10 +17222,10 @@ export type Category =
 	| "lint/nursery/noVueBooleanDefault"
 	| "lint/nursery/noVueChildContent"
 	| "lint/nursery/noVueComputedPropertiesInData"
+	| "lint/nursery/noVueComputedPropertyCall"
 	| "lint/nursery/noVueContentOutsideBlock"
 	| "lint/nursery/noVueDefineModelDefault"
 	| "lint/nursery/noVueDeprecatedConfigKeyCodes"
-	| "lint/nursery/noVueComputedPropertyCall"
 	| "lint/nursery/noVueDeprecatedDeleteSet"
 	| "lint/nursery/noVueDeprecatedDestroyedLifecycle"
 	| "lint/nursery/noVueDeprecatedEventsApi"
@@ -17123,6 +17260,7 @@ export type Category =
 	| "lint/nursery/noVueRefObjectReactivityLoss"
 	| "lint/nursery/noVueRequiredPropWithDefault"
 	| "lint/nursery/noVueRestrictedCallAfterAwait"
+	| "lint/nursery/noVueRestrictedComponentOptions"
 	| "lint/nursery/noVueRestrictedVOn"
 	| "lint/nursery/noVueRootVIf"
 	| "lint/nursery/noVueShadowNativeEvents"
@@ -17183,6 +17321,8 @@ export type Category =
 	| "lint/nursery/useConsistentUnicodeBom"
 	| "lint/nursery/useControlLabel"
 	| "lint/nursery/useConvexAccessControl"
+	| "lint/nursery/useConvexArgsValidator"
+	| "lint/nursery/useConvexExplicitTableIds"
 	| "lint/nursery/useDescribeFunctionTitle"
 	| "lint/nursery/useDisposables"
 	| "lint/nursery/useEarlyContinue"
