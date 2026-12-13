@@ -3692,6 +3692,11 @@ export interface Nursery {
 	 */
 	noUnsafeIframeSandbox?: NoUnsafeIframeSandboxConfiguration;
 	/**
+	 * Disallow accessing members of a value typed as any.
+	 * See https://biomejs.dev/linter/rules/no-unsafe-member-access
+	 */
+	noUnsafeMemberAccess?: NoUnsafeMemberAccessConfiguration;
+	/**
 	 * Disallow + operations with operands that are known to be unsafe.
 	 * See https://biomejs.dev/linter/rules/no-unsafe-plus-operands
 	 */
@@ -4177,6 +4182,11 @@ export interface Nursery {
 	 */
 	useAtomicUpdates?: UseAtomicUpdatesConfiguration;
 	/**
+	 * Require await instead of .then(), .catch(), and .finally() to read promise results.
+	 * See https://biomejs.dev/linter/rules/use-await-instead-of-then
+	 */
+	useAwaitInsteadOfThen?: UseAwaitInsteadOfThenConfiguration;
+	/**
 	 * Enforce that await is only used on Promise values.
 	 * See https://biomejs.dev/linter/rules/use-await-thenable
 	 */
@@ -4256,6 +4266,11 @@ export interface Nursery {
 	 * See https://biomejs.dev/linter/rules/use-consistent-function-style
 	 */
 	useConsistentFunctionStyle?: UseConsistentFunctionStyleConfiguration;
+	/**
+	 * Require the type arguments of a constructor call to be written in a consistent place.
+	 * See https://biomejs.dev/linter/rules/use-consistent-generic-constructors
+	 */
+	useConsistentGenericConstructors?: UseConsistentGenericConstructorsConfiguration;
 	/**
 	 * Enforce that all heading levels are consistent and ordered.
 	 * See https://biomejs.dev/linter/rules/use-consistent-heading-level
@@ -4502,6 +4517,16 @@ export interface Nursery {
 	 */
 	usePackageJsonValidLicense?: UsePackageJsonValidLicenseConfiguration;
 	/**
+	 * Require the os field in package.json to be a valid list of operating systems.
+	 * See https://biomejs.dev/linter/rules/use-package-json-valid-os
+	 */
+	usePackageJsonValidOs?: UsePackageJsonValidOsConfiguration;
+	/**
+	 * Enforce standard names for the parameters of the function passed to new Promise().
+	 * See https://biomejs.dev/linter/rules/use-promise-param-names
+	 */
+	usePromiseParamNames?: UsePromiseParamNamesConfiguration;
+	/**
 	 * Require Error objects as Promise rejection reasons.
 	 * See https://biomejs.dev/linter/rules/use-promise-reject-errors
 	 */
@@ -4527,10 +4552,20 @@ export interface Nursery {
 	 */
 	useReactNativeValidPlatformColors?: UseReactNativeValidPlatformColorsConfiguration;
 	/**
+	 * Require the i flag when it makes a regular expression simpler.
+	 * See https://biomejs.dev/linter/rules/use-regex-ignore-case
+	 */
+	useRegexIgnoreCase?: UseRegexIgnoreCaseConfiguration;
+	/**
 	 * Enforce RegExp#exec over String#match if no global flag is provided.
 	 * See https://biomejs.dev/linter/rules/use-regexp-exec
 	 */
 	useRegexpExec?: UseRegexpExecConfiguration;
+	/**
+	 * Prefer a Set and its has() method over an array and its includes() method when checking whether a value is present.
+	 * See https://biomejs.dev/linter/rules/use-set-has
+	 */
+	useSetHas?: UseSetHasConfiguration;
 	/**
 	 * Prefer the methods of Set for combining and comparing Sets.
 	 * See https://biomejs.dev/linter/rules/use-set-methods
@@ -7158,6 +7193,8 @@ export type NoUnresolvedDefaultImportConfiguration =
 	RulePlainConfiguration | RuleWithNoUnresolvedDefaultImportOptions;
 export type NoUnsafeIframeSandboxConfiguration =
 	RulePlainConfiguration | RuleWithNoUnsafeIframeSandboxOptions;
+export type NoUnsafeMemberAccessConfiguration =
+	RulePlainConfiguration | RuleWithNoUnsafeMemberAccessOptions;
 export type NoUnsafePlusOperandsConfiguration =
 	RulePlainConfiguration | RuleWithNoUnsafePlusOperandsOptions;
 export type NoUnsafeReturnConfiguration =
@@ -7352,6 +7389,8 @@ export type UseAstroClientOnlyDirectiveValueConfiguration =
 	RulePlainConfiguration | RuleWithUseAstroClientOnlyDirectiveValueOptions;
 export type UseAtomicUpdatesConfiguration =
 	RulePlainConfiguration | RuleWithUseAtomicUpdatesOptions;
+export type UseAwaitInsteadOfThenConfiguration =
+	RulePlainConfiguration | RuleWithUseAwaitInsteadOfThenOptions;
 export type UseAwaitThenableConfiguration =
 	RulePlainConfiguration | RuleWithUseAwaitThenableOptions;
 export type UseBetterDomTraversingConfiguration =
@@ -7384,6 +7423,8 @@ export type UseConsistentFontWeightNotationConfiguration =
 	RulePlainConfiguration | RuleWithUseConsistentFontWeightNotationOptions;
 export type UseConsistentFunctionStyleConfiguration =
 	RulePlainConfiguration | RuleWithUseConsistentFunctionStyleOptions;
+export type UseConsistentGenericConstructorsConfiguration =
+	RulePlainConfiguration | RuleWithUseConsistentGenericConstructorsOptions;
 export type UseConsistentHeadingLevelConfiguration =
 	RulePlainConfiguration | RuleWithUseConsistentHeadingLevelOptions;
 export type UseConsistentIndexedObjectStyleConfiguration =
@@ -7482,6 +7523,10 @@ export type UsePackageJsonValidEnginesConfiguration =
 	RulePlainConfiguration | RuleWithUsePackageJsonValidEnginesOptions;
 export type UsePackageJsonValidLicenseConfiguration =
 	RulePlainConfiguration | RuleWithUsePackageJsonValidLicenseOptions;
+export type UsePackageJsonValidOsConfiguration =
+	RulePlainConfiguration | RuleWithUsePackageJsonValidOsOptions;
+export type UsePromiseParamNamesConfiguration =
+	RulePlainConfiguration | RuleWithUsePromiseParamNamesOptions;
 export type UsePromiseRejectErrorsConfiguration =
 	RulePlainConfiguration | RuleWithUsePromiseRejectErrorsOptions;
 export type UseReactCompilerConfiguration =
@@ -7492,8 +7537,12 @@ export type UseReactNamingConventionConfiguration =
 	RulePlainConfiguration | RuleWithUseReactNamingConventionOptions;
 export type UseReactNativeValidPlatformColorsConfiguration =
 	RulePlainConfiguration | RuleWithUseReactNativeValidPlatformColorsOptions;
+export type UseRegexIgnoreCaseConfiguration =
+	RulePlainConfiguration | RuleWithUseRegexIgnoreCaseOptions;
 export type UseRegexpExecConfiguration =
 	RulePlainConfiguration | RuleWithUseRegexpExecOptions;
+export type UseSetHasConfiguration =
+	RulePlainConfiguration | RuleWithUseSetHasOptions;
 export type UseSetMethodsConfiguration =
 	RulePlainConfiguration | RuleWithUseSetMethodsOptions;
 export type UseSetSizeConfiguration =
@@ -10226,6 +10275,10 @@ export interface RuleWithNoUnsafeIframeSandboxOptions {
 	level: RulePlainConfiguration;
 	options?: NoUnsafeIframeSandboxOptions;
 }
+export interface RuleWithNoUnsafeMemberAccessOptions {
+	level: RulePlainConfiguration;
+	options?: NoUnsafeMemberAccessOptions;
+}
 export interface RuleWithNoUnsafePlusOperandsOptions {
 	level: RulePlainConfiguration;
 	options?: NoUnsafePlusOperandsOptions;
@@ -10714,6 +10767,10 @@ export interface RuleWithUseAtomicUpdatesOptions {
 	level: RulePlainConfiguration;
 	options?: UseAtomicUpdatesOptions;
 }
+export interface RuleWithUseAwaitInsteadOfThenOptions {
+	level: RulePlainConfiguration;
+	options?: UseAwaitInsteadOfThenOptions;
+}
 export interface RuleWithUseAwaitThenableOptions {
 	level: RulePlainConfiguration;
 	options?: UseAwaitThenableOptions;
@@ -10813,6 +10870,14 @@ export interface RuleWithUseConsistentFontWeightNotationOptions {
 export interface RuleWithUseConsistentFunctionStyleOptions {
 	level: RulePlainConfiguration;
 	options?: UseConsistentFunctionStyleOptions;
+}
+export interface RuleWithUseConsistentGenericConstructorsOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: UseConsistentGenericConstructorsOptions;
 }
 export interface RuleWithUseConsistentHeadingLevelOptions {
 	level: RulePlainConfiguration;
@@ -11118,6 +11183,14 @@ export interface RuleWithUsePackageJsonValidLicenseOptions {
 	level: RulePlainConfiguration;
 	options?: UsePackageJsonValidLicenseOptions;
 }
+export interface RuleWithUsePackageJsonValidOsOptions {
+	level: RulePlainConfiguration;
+	options?: UsePackageJsonValidOsOptions;
+}
+export interface RuleWithUsePromiseParamNamesOptions {
+	level: RulePlainConfiguration;
+	options?: UsePromiseParamNamesOptions;
+}
 export interface RuleWithUsePromiseRejectErrorsOptions {
 	level: RulePlainConfiguration;
 	options?: UsePromiseRejectErrorsOptions;
@@ -11142,9 +11215,25 @@ export interface RuleWithUseReactNativeValidPlatformColorsOptions {
 	level: RulePlainConfiguration;
 	options?: UseReactNativeValidPlatformColorsOptions;
 }
+export interface RuleWithUseRegexIgnoreCaseOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: UseRegexIgnoreCaseOptions;
+}
 export interface RuleWithUseRegexpExecOptions {
 	level: RulePlainConfiguration;
 	options?: UseRegexpExecOptions;
+}
+export interface RuleWithUseSetHasOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: UseSetHasOptions;
 }
 export interface RuleWithUseSetMethodsOptions {
 	/**
@@ -13953,6 +14042,7 @@ export type NoUnreadableForOfExpressionOptions = {};
 export type NoUnreadableIifeOptions = {};
 export type NoUnresolvedDefaultImportOptions = {};
 export type NoUnsafeIframeSandboxOptions = {};
+export type NoUnsafeMemberAccessOptions = {};
 export type NoUnsafePlusOperandsOptions = {};
 export type NoUnsafeReturnOptions = {};
 export type NoUnsafeSqliteInterpolationOptions = {};
@@ -14139,6 +14229,7 @@ export type NoZeroLengthUnitOptions = {};
 export type UseAccessorPairsOptions = {};
 export type UseAstroClientOnlyDirectiveValueOptions = {};
 export type UseAtomicUpdatesOptions = {};
+export type UseAwaitInsteadOfThenOptions = {};
 export type UseAwaitThenableOptions = {};
 export type UseBetterDomTraversingOptions = {};
 export type UseBigintLiteralsOptions = {};
@@ -14231,6 +14322,12 @@ export interface UseConsistentFunctionStyleOptions {
 	 * The function style to enforce. Default: `"expression"`.
 	 */
 	style?: FunctionStyle;
+}
+export interface UseConsistentGenericConstructorsOptions {
+	/**
+	 * Where the type arguments of a constructor call must be written.
+	 */
+	style?: GenericConstructorStyle;
 }
 export type UseConsistentHeadingLevelOptions = {};
 export interface UseConsistentIndexedObjectStyleOptions {
@@ -14429,6 +14526,23 @@ export type UsePackageJsonEnginesOptions = {};
 export type UsePackageJsonValidCpuOptions = {};
 export type UsePackageJsonValidEnginesOptions = {};
 export type UsePackageJsonValidLicenseOptions = {};
+export type UsePackageJsonValidOsOptions = {};
+export interface UsePromiseParamNamesOptions {
+	/**
+	 * Names allowed for the second parameter of the function passed to `new Promise()`.
+	 * Each name is also allowed with a leading underscore.
+	 *
+	 * Default: `["reject"]`
+	 */
+	rejectNames?: string[];
+	/**
+	 * Names allowed for the first parameter of the function passed to `new Promise()`.
+	 * Each name is also allowed with a leading underscore.
+	 *
+	 * Default: `["resolve"]`
+	 */
+	resolveNames?: string[];
+}
 export type UsePromiseRejectErrorsOptions = {};
 export interface UseReactCompilerOptions {
 	/**
@@ -14444,7 +14558,17 @@ export interface UseReactFunctionComponentDefinitionOptions {
 }
 export type UseReactNamingConventionOptions = {};
 export type UseReactNativeValidPlatformColorsOptions = {};
+export type UseRegexIgnoreCaseOptions = {};
 export type UseRegexpExecOptions = {};
+export interface UseSetHasOptions {
+	/**
+	 * The smallest number of items an array must have before the rule reports it (default: 0).
+	 *
+	 * When this is greater than `0`, the rule only reports arrays whose number of items is
+	 * written directly in the code, such as `[1, 2, 3]`, `Array.of(1, 2, 3)`, or `new Array(3)`.
+	 */
+	minimumItems?: number;
+}
 export type UseSetMethodsOptions = {};
 export type UseSetSizeOptions = {};
 export type UseSimplifiedBooleanReturnOptions = {};
@@ -15656,6 +15780,7 @@ export type FontWeightNotation = "numeric" | "namedWherePossible";
  * The required form for function definitions: `"expression"` or `"declaration"`.
  */
 export type FunctionStyle = "expression" | "declaration";
+export type GenericConstructorStyle = "constructor" | "typeAnnotation";
 export type IndexedObjectStyle = "record" | "indexSignature";
 export type JsonFileReadAs = "string" | "buffer";
 export type LightnessNotation = "percentage" | "number";
@@ -16365,6 +16490,7 @@ export type Category =
 	| "lint/nursery/noUnreadableIife"
 	| "lint/nursery/noUnresolvedDefaultImport"
 	| "lint/nursery/noUnsafeIframeSandbox"
+	| "lint/nursery/noUnsafeMemberAccess"
 	| "lint/nursery/noUnsafePlusOperands"
 	| "lint/nursery/noUnsafeReturn"
 	| "lint/nursery/noUnsafeSqliteInterpolation"
@@ -16467,6 +16593,7 @@ export type Category =
 	| "lint/nursery/useAccessorPairs"
 	| "lint/nursery/useAstroClientOnlyDirectiveValue"
 	| "lint/nursery/useAtomicUpdates"
+	| "lint/nursery/useAwaitInsteadOfThen"
 	| "lint/nursery/useAwaitThenable"
 	| "lint/nursery/useBetterDomTraversing"
 	| "lint/nursery/useBigintLiterals"
@@ -16484,6 +16611,7 @@ export type Category =
 	| "lint/nursery/useConsistentExistenceIndexCheck"
 	| "lint/nursery/useConsistentFontWeightNotation"
 	| "lint/nursery/useConsistentFunctionStyle"
+	| "lint/nursery/useConsistentGenericConstructors"
 	| "lint/nursery/useConsistentHeadingLevel"
 	| "lint/nursery/useConsistentIndexedObjectStyle"
 	| "lint/nursery/useConsistentJsonFileRead"
@@ -16541,14 +16669,18 @@ export type Category =
 	| "lint/nursery/usePackageJsonValidCpu"
 	| "lint/nursery/usePackageJsonValidEngines"
 	| "lint/nursery/usePackageJsonValidLicense"
+	| "lint/nursery/usePackageJsonValidOs"
+	| "lint/nursery/usePromiseParamNames"
 	| "lint/nursery/usePromiseRejectErrors"
 	| "lint/nursery/useReactCompiler"
 	| "lint/nursery/useReactFunctionComponentDefinition"
 	| "lint/nursery/useReactNamingConvention"
 	| "lint/nursery/useReactNativeValidPlatformColors"
+	| "lint/nursery/useRegexIgnoreCase"
 	| "lint/nursery/useRegexpExec"
 	| "lint/nursery/useRegexpTest"
 	| "lint/nursery/useScopedStyles"
+	| "lint/nursery/useSetHas"
 	| "lint/nursery/useSetMethods"
 	| "lint/nursery/useSetSize"
 	| "lint/nursery/useSimplifiedBooleanReturn"
