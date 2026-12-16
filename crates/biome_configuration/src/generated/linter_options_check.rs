@@ -363,6 +363,7 @@ pub fn config_side_rule_options_types() -> Vec<(&'static str, &'static str, Type
         "noDebugger",
         TypeId::of::<biome_rule_options::no_debugger::NoDebuggerOptions>(),
     ));
+    result.push(("nursery", "noDeclarationsBeforeEarlyExit", TypeId::of::<biome_rule_options::no_declarations_before_early_exit::NoDeclarationsBeforeEarlyExitOptions>()));
     result.push((
         "style",
         "noDefaultExport",
@@ -678,6 +679,12 @@ pub fn config_side_rule_options_types() -> Vec<(&'static str, &'static str, Type
         TypeId::of::<
             biome_rule_options::no_excessive_nested_callbacks::NoExcessiveNestedCallbacksOptions,
         >(),
+    ));
+    result.push((
+        "nursery",
+        "noExcessiveNestedCalls",
+        TypeId::of::<biome_rule_options::no_excessive_nested_calls::NoExcessiveNestedCallsOptions>(
+        ),
     ));
     result.push((
         "complexity",
@@ -1027,6 +1034,12 @@ pub fn config_side_rule_options_types() -> Vec<(&'static str, &'static str, Type
         >(),
     ));
     result.push(("suspicious", "noMisleadingInstantiator", TypeId::of::<biome_rule_options::no_misleading_instantiator::NoMisleadingInstantiatorOptions>()));
+    result.push((
+        "nursery",
+        "noMisleadingLineBreaks",
+        TypeId::of::<biome_rule_options::no_misleading_line_breaks::NoMisleadingLineBreaksOptions>(
+        ),
+    ));
     result.push((
         "nursery",
         "noMisleadingReturnType",
@@ -2667,6 +2680,7 @@ pub fn config_side_rule_options_types() -> Vec<(&'static str, &'static str, Type
         TypeId::of::<biome_rule_options::use_as_const_assertion::UseAsConstAssertionOptions>(),
     ));
     result.push(("nursery", "useAstroClientOnlyDirectiveValue", TypeId::of::<biome_rule_options::use_astro_client_only_directive_value::UseAstroClientOnlyDirectiveValueOptions>()));
+    result.push(("nursery", "useAsyncPromiseFunction", TypeId::of::<biome_rule_options::use_async_promise_function::UseAsyncPromiseFunctionOptions>()));
     result.push((
         "style",
         "useAtIndex",

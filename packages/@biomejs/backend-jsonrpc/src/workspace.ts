@@ -3107,6 +3107,11 @@ export interface Nursery {
 	 */
 	noDanglingUnderscore?: NoDanglingUnderscoreConfiguration;
 	/**
+	 * Disallow declaring a variable before an early exit when the variable is only used after it.
+	 * See https://biomejs.dev/linter/rules/no-declarations-before-early-exit
+	 */
+	noDeclarationsBeforeEarlyExit?: NoDeclarationsBeforeEarlyExitConfiguration;
+	/**
 	 * Discourages the disabled attribute on form controls and on elements that act as buttons.
 	 * See https://biomejs.dev/linter/rules/no-disabled-attribute
 	 */
@@ -3166,6 +3171,11 @@ export interface Nursery {
 	 * See https://biomejs.dev/linter/rules/no-excessive-nested-blocks
 	 */
 	noExcessiveNestedBlocks?: NoExcessiveNestedBlocksConfiguration;
+	/**
+	 * Enforce a maximum depth for calls nested inside the arguments of other calls.
+	 * See https://biomejs.dev/linter/rules/no-excessive-nested-calls
+	 */
+	noExcessiveNestedCalls?: NoExcessiveNestedCallsConfiguration;
 	/**
 	 * Limit how complex selectors can be, and disallow chosen parts of selectors.
 	 * See https://biomejs.dev/linter/rules/no-excessive-selector-complexity
@@ -3266,6 +3276,11 @@ export interface Nursery {
 	 * See https://biomejs.dev/linter/rules/no-meaningless-void-operator
 	 */
 	noMeaninglessVoidOperator?: NoMeaninglessVoidOperatorConfiguration;
+	/**
+	 * Disallow line breaks that look like the end of a statement but aren't.
+	 * See https://biomejs.dev/linter/rules/no-misleading-line-breaks
+	 */
+	noMisleadingLineBreaks?: NoMisleadingLineBreaksConfiguration;
 	/**
 	 * Detect return type annotations that are misleadingly wider than what the implementation actually returns.
 	 * See https://biomejs.dev/linter/rules/no-misleading-return-type
@@ -4176,6 +4191,11 @@ export interface Nursery {
 	 * See https://biomejs.dev/linter/rules/use-astro-client-only-directive-value
 	 */
 	useAstroClientOnlyDirectiveValue?: UseAstroClientOnlyDirectiveValueConfiguration;
+	/**
+	 * Require functions that return a Promise to be async.
+	 * See https://biomejs.dev/linter/rules/use-async-promise-function
+	 */
+	useAsyncPromiseFunction?: UseAsyncPromiseFunctionConfiguration;
 	/**
 	 * Disallow assignments that can be based on outdated values because of await or yield.
 	 * See https://biomejs.dev/linter/rules/use-atomic-updates
@@ -6958,6 +6978,8 @@ export type NoConvexWrongRuntimeImportsConfiguration =
 	RulePlainConfiguration | RuleWithNoConvexWrongRuntimeImportsOptions;
 export type NoDanglingUnderscoreConfiguration =
 	RulePlainConfiguration | RuleWithNoDanglingUnderscoreOptions;
+export type NoDeclarationsBeforeEarlyExitConfiguration =
+	RulePlainConfiguration | RuleWithNoDeclarationsBeforeEarlyExitOptions;
 export type NoDisabledAttributeConfiguration =
 	RulePlainConfiguration | RuleWithNoDisabledAttributeOptions;
 export type NoDoubleComparisonConfiguration =
@@ -6982,6 +7004,8 @@ export type NoErasingOperationConfiguration =
 	RulePlainConfiguration | RuleWithNoErasingOperationOptions;
 export type NoExcessiveNestedBlocksConfiguration =
 	RulePlainConfiguration | RuleWithNoExcessiveNestedBlocksOptions;
+export type NoExcessiveNestedCallsConfiguration =
+	RulePlainConfiguration | RuleWithNoExcessiveNestedCallsOptions;
 export type NoExcessiveSelectorComplexityConfiguration =
 	RulePlainConfiguration | RuleWithNoExcessiveSelectorComplexityOptions;
 export type NoExcessiveStatementsPerFunctionConfiguration =
@@ -7022,6 +7046,8 @@ export type NoMapSpreadConfiguration =
 	RulePlainConfiguration | RuleWithNoMapSpreadOptions;
 export type NoMeaninglessVoidOperatorConfiguration =
 	RulePlainConfiguration | RuleWithNoMeaninglessVoidOperatorOptions;
+export type NoMisleadingLineBreaksConfiguration =
+	RulePlainConfiguration | RuleWithNoMisleadingLineBreaksOptions;
 export type NoMisleadingReturnTypeConfiguration =
 	RulePlainConfiguration | RuleWithNoMisleadingReturnTypeOptions;
 export type NoMismatchedMapKeyConfiguration =
@@ -7387,6 +7413,8 @@ export type UseAccessorPairsConfiguration =
 	RulePlainConfiguration | RuleWithUseAccessorPairsOptions;
 export type UseAstroClientOnlyDirectiveValueConfiguration =
 	RulePlainConfiguration | RuleWithUseAstroClientOnlyDirectiveValueOptions;
+export type UseAsyncPromiseFunctionConfiguration =
+	RulePlainConfiguration | RuleWithUseAsyncPromiseFunctionOptions;
 export type UseAtomicUpdatesConfiguration =
 	RulePlainConfiguration | RuleWithUseAtomicUpdatesOptions;
 export type UseAwaitInsteadOfThenConfiguration =
@@ -9667,6 +9695,14 @@ export interface RuleWithNoDanglingUnderscoreOptions {
 	level: RulePlainConfiguration;
 	options?: NoDanglingUnderscoreOptions;
 }
+export interface RuleWithNoDeclarationsBeforeEarlyExitOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: NoDeclarationsBeforeEarlyExitOptions;
+}
 export interface RuleWithNoDisabledAttributeOptions {
 	/**
 	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
@@ -9726,6 +9762,10 @@ export interface RuleWithNoErasingOperationOptions {
 export interface RuleWithNoExcessiveNestedBlocksOptions {
 	level: RulePlainConfiguration;
 	options?: NoExcessiveNestedBlocksOptions;
+}
+export interface RuleWithNoExcessiveNestedCallsOptions {
+	level: RulePlainConfiguration;
+	options?: NoExcessiveNestedCallsOptions;
 }
 export interface RuleWithNoExcessiveSelectorComplexityOptions {
 	level: RulePlainConfiguration;
@@ -9834,6 +9874,10 @@ export interface RuleWithNoMeaninglessVoidOperatorOptions {
 	fix?: FixKind;
 	level: RulePlainConfiguration;
 	options?: NoMeaninglessVoidOperatorOptions;
+}
+export interface RuleWithNoMisleadingLineBreaksOptions {
+	level: RulePlainConfiguration;
+	options?: NoMisleadingLineBreaksOptions;
 }
 export interface RuleWithNoMisleadingReturnTypeOptions {
 	level: RulePlainConfiguration;
@@ -10762,6 +10806,14 @@ export interface RuleWithUseAccessorPairsOptions {
 export interface RuleWithUseAstroClientOnlyDirectiveValueOptions {
 	level: RulePlainConfiguration;
 	options?: UseAstroClientOnlyDirectiveValueOptions;
+}
+export interface RuleWithUseAsyncPromiseFunctionOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: UseAsyncPromiseFunctionOptions;
 }
 export interface RuleWithUseAtomicUpdatesOptions {
 	level: RulePlainConfiguration;
@@ -13667,6 +13719,7 @@ export type NoConvexTimeOrRandomInQueriesOptions = {};
 export type NoConvexTopOfHourCronsOptions = {};
 export type NoConvexWrongRuntimeImportsOptions = {};
 export type NoDanglingUnderscoreOptions = {};
+export type NoDeclarationsBeforeEarlyExitOptions = {};
 export type NoDisabledAttributeOptions = {};
 export type NoDoubleComparisonOptions = {};
 export interface NoDrizzleDbObjectInsideTransactionOptions {
@@ -13707,6 +13760,12 @@ export interface NoExcessiveNestedBlocksOptions {
 	ignoreAtRules?: string[];
 	/**
 	 * Maximum block nesting depth allowed (default: 4)
+	 */
+	max?: number;
+}
+export interface NoExcessiveNestedCallsOptions {
+	/**
+	 * The maximum number of calls that can be nested inside each other's arguments (default: 3).
 	 */
 	max?: number;
 }
@@ -13856,6 +13915,7 @@ export interface NoMapSpreadOptions {
 	ignoreRereads?: boolean;
 }
 export type NoMeaninglessVoidOperatorOptions = {};
+export type NoMisleadingLineBreaksOptions = {};
 export type NoMisleadingReturnTypeOptions = {};
 export type NoMismatchedMapKeyOptions = {};
 export type NoMisplacedListElementsOptions = {};
@@ -14228,6 +14288,14 @@ export type NoZeroFractionsOptions = {};
 export type NoZeroLengthUnitOptions = {};
 export type UseAccessorPairsOptions = {};
 export type UseAstroClientOnlyDirectiveValueOptions = {};
+export interface UseAsyncPromiseFunctionOptions {
+	/**
+	 * Allows functions whose return type is `any` or `unknown` to not be
+	 * `async`. When set to `false`, these functions are reported, because
+	 * they might return a Promise. Enabled by default.
+	 */
+	allowAny?: boolean;
+}
 export type UseAtomicUpdatesOptions = {};
 export type UseAwaitInsteadOfThenOptions = {};
 export type UseAwaitThenableOptions = {};
@@ -16350,6 +16418,7 @@ export type Category =
 	| "lint/nursery/noConvexTopOfHourCrons"
 	| "lint/nursery/noConvexWrongRuntimeImports"
 	| "lint/nursery/noDanglingUnderscore"
+	| "lint/nursery/noDeclarationsBeforeEarlyExit"
 	| "lint/nursery/noDisabledAttribute"
 	| "lint/nursery/noDoubleComparison"
 	| "lint/nursery/noDrizzleDbObjectInsideTransaction"
@@ -16368,6 +16437,7 @@ export type Category =
 	| "lint/nursery/noErasingOperation"
 	| "lint/nursery/noExcessiveNestedBlocks"
 	| "lint/nursery/noExcessiveNestedCallbacks"
+	| "lint/nursery/noExcessiveNestedCalls"
 	| "lint/nursery/noExcessiveSelectorClasses"
 	| "lint/nursery/noExcessiveSelectorComplexity"
 	| "lint/nursery/noExcessiveStatementsPerFunction"
@@ -16391,6 +16461,7 @@ export type Category =
 	| "lint/nursery/noMagicArrayFlatDepth"
 	| "lint/nursery/noMapSpread"
 	| "lint/nursery/noMeaninglessVoidOperator"
+	| "lint/nursery/noMisleadingLineBreaks"
 	| "lint/nursery/noMisleadingReturnType"
 	| "lint/nursery/noMismatchedMapKey"
 	| "lint/nursery/noMisplacedListElements"
@@ -16592,6 +16663,7 @@ export type Category =
 	| "lint/nursery/noZeroLengthUnit"
 	| "lint/nursery/useAccessorPairs"
 	| "lint/nursery/useAstroClientOnlyDirectiveValue"
+	| "lint/nursery/useAsyncPromiseFunction"
 	| "lint/nursery/useAtomicUpdates"
 	| "lint/nursery/useAwaitInsteadOfThen"
 	| "lint/nursery/useAwaitThenable"
