@@ -11920,10 +11920,24 @@
 						{ "type": "null" }
 					]
 				},
+				"useGithubActionsWorkflowJobName": {
+					"description": "Require a name for the jobs of GitHub Actions workflows.\nSee https://biomejs.dev/linter/rules/use-github-actions-workflow-job-name",
+					"anyOf": [
+						{ "$ref": "#/$defs/UseGithubActionsWorkflowJobNameConfiguration" },
+						{ "type": "null" }
+					]
+				},
 				"useGithubActionsWorkflowName": {
 					"description": "Require a name for GitHub Actions workflows.\nSee https://biomejs.dev/linter/rules/use-github-actions-workflow-name",
 					"anyOf": [
 						{ "$ref": "#/$defs/UseGithubActionsWorkflowNameConfiguration" },
+						{ "type": "null" }
+					]
+				},
+				"useGithubActionsWorkflowStepName": {
+					"description": "Require a name for the steps of GitHub Actions workflows.\nSee https://biomejs.dev/linter/rules/use-github-actions-workflow-step-name",
+					"anyOf": [
+						{ "$ref": "#/$defs/UseGithubActionsWorkflowStepNameConfiguration" },
 						{ "type": "null" }
 					]
 				},
@@ -20553,11 +20567,29 @@
 			"additionalProperties": false,
 			"required": ["level"]
 		},
+		"RuleWithUseGithubActionsWorkflowJobNameOptions": {
+			"type": "object",
+			"properties": {
+				"level": { "$ref": "#/$defs/RulePlainConfiguration" },
+				"options": { "$ref": "#/$defs/UseGithubActionsWorkflowJobNameOptions" }
+			},
+			"additionalProperties": false,
+			"required": ["level"]
+		},
 		"RuleWithUseGithubActionsWorkflowNameOptions": {
 			"type": "object",
 			"properties": {
 				"level": { "$ref": "#/$defs/RulePlainConfiguration" },
 				"options": { "$ref": "#/$defs/UseGithubActionsWorkflowNameOptions" }
+			},
+			"additionalProperties": false,
+			"required": ["level"]
+		},
+		"RuleWithUseGithubActionsWorkflowStepNameOptions": {
+			"type": "object",
+			"properties": {
+				"level": { "$ref": "#/$defs/RulePlainConfiguration" },
+				"options": { "$ref": "#/$defs/UseGithubActionsWorkflowStepNameOptions" }
 			},
 			"additionalProperties": false,
 			"required": ["level"]
@@ -26820,6 +26852,16 @@
 			"type": "object",
 			"additionalProperties": false
 		},
+		"UseGithubActionsWorkflowJobNameConfiguration": {
+			"oneOf": [
+				{ "$ref": "#/$defs/RulePlainConfiguration" },
+				{ "$ref": "#/$defs/RuleWithUseGithubActionsWorkflowJobNameOptions" }
+			]
+		},
+		"UseGithubActionsWorkflowJobNameOptions": {
+			"type": "object",
+			"additionalProperties": false
+		},
 		"UseGithubActionsWorkflowNameConfiguration": {
 			"oneOf": [
 				{ "$ref": "#/$defs/RulePlainConfiguration" },
@@ -26827,6 +26869,16 @@
 			]
 		},
 		"UseGithubActionsWorkflowNameOptions": {
+			"type": "object",
+			"additionalProperties": false
+		},
+		"UseGithubActionsWorkflowStepNameConfiguration": {
+			"oneOf": [
+				{ "$ref": "#/$defs/RulePlainConfiguration" },
+				{ "$ref": "#/$defs/RuleWithUseGithubActionsWorkflowStepNameOptions" }
+			]
+		},
+		"UseGithubActionsWorkflowStepNameOptions": {
 			"type": "object",
 			"additionalProperties": false
 		},
