@@ -12,7 +12,7 @@ use biome_diagnostics::{Category, Severity};
 use rustc_hash::FxHashSet;
 #[cfg(feature = "schema")]
 use schemars::JsonSchema;
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 #[derive(
     Clone,
     Copy,
@@ -831,6 +831,7 @@ pub enum RuleName {
     UsePackageJsonValidOs,
     UseParseIntRadix,
     UsePlaywrightValidDescribeCallback,
+    UsePlaywrightWebFirstAssertions,
     UsePromiseParamNames,
     UsePromiseRejectErrors,
     UseQwikClasslist,
@@ -1738,6 +1739,7 @@ impl RuleName {
             Self::UsePackageJsonValidOs => "usePackageJsonValidOs",
             Self::UseParseIntRadix => "useParseIntRadix",
             Self::UsePlaywrightValidDescribeCallback => "usePlaywrightValidDescribeCallback",
+            Self::UsePlaywrightWebFirstAssertions => "usePlaywrightWebFirstAssertions",
             Self::UsePromiseParamNames => "usePromiseParamNames",
             Self::UsePromiseRejectErrors => "usePromiseRejectErrors",
             Self::UseQwikClasslist => "useQwikClasslist",
@@ -2645,6 +2647,7 @@ impl RuleName {
             Self::UsePackageJsonValidOs => RuleGroup::Nursery,
             Self::UseParseIntRadix => RuleGroup::Correctness,
             Self::UsePlaywrightValidDescribeCallback => RuleGroup::Correctness,
+            Self::UsePlaywrightWebFirstAssertions => RuleGroup::Nursery,
             Self::UsePromiseParamNames => RuleGroup::Nursery,
             Self::UsePromiseRejectErrors => RuleGroup::Nursery,
             Self::UseQwikClasslist => RuleGroup::Correctness,
@@ -3559,6 +3562,7 @@ impl std::str::FromStr for RuleName {
             "usePackageJsonValidOs" => Ok(Self::UsePackageJsonValidOs),
             "useParseIntRadix" => Ok(Self::UseParseIntRadix),
             "usePlaywrightValidDescribeCallback" => Ok(Self::UsePlaywrightValidDescribeCallback),
+            "usePlaywrightWebFirstAssertions" => Ok(Self::UsePlaywrightWebFirstAssertions),
             "usePromiseParamNames" => Ok(Self::UsePromiseParamNames),
             "usePromiseRejectErrors" => Ok(Self::UsePromiseRejectErrors),
             "useQwikClasslist" => Ok(Self::UseQwikClasslist),
@@ -3733,7 +3737,7 @@ impl std::fmt::Display for RuleName {
         fmt.write_str(self.as_str())
     }
 }
-#[derive(Clone, Debug, Default, Deserialize, Deserializable, Eq, Merge, PartialEq, Serialize)]
+#[derive(Clone, Debug, Default, Deserializable, Eq, Merge, PartialEq, Serialize)]
 #[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Rules {
