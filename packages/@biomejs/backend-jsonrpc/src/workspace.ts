@@ -2972,6 +2972,11 @@ export interface Nursery {
 	 */
 	noArrayReduce?: NoArrayReduceConfiguration;
 	/**
+	 * Prefer toReversed() over reverse().
+	 * See https://biomejs.dev/linter/rules/no-array-reverse
+	 */
+	noArrayReverse?: NoArrayReverseConfiguration;
+	/**
 	 * Disallow sorting an array only to read its smallest or largest value.
 	 * See https://biomejs.dev/linter/rules/no-array-sort-for-min-max
 	 */
@@ -3132,6 +3137,11 @@ export interface Nursery {
 	 */
 	noDuplicateIfBranches?: NoDuplicateIfBranchesConfiguration;
 	/**
+	 * Disallow using the same operand on both sides of && or ||.
+	 * See https://biomejs.dev/linter/rules/no-duplicate-logical-operands
+	 */
+	noDuplicateLogicalOperands?: NoDuplicateLogicalOperandsConfiguration;
+	/**
 	 * Disallow two keys with the same name inside YAML maps.
 	 * See https://biomejs.dev/linter/rules/no-duplicate-map-keys
 	 */
@@ -3281,6 +3291,16 @@ export interface Nursery {
 	 * See https://biomejs.dev/linter/rules/no-misleading-return-type
 	 */
 	noMisleadingReturnType?: NoMisleadingReturnTypeConfiguration;
+	/**
+	 * Require a getter's return type to be accepted by the setter of the same property.
+	 * See https://biomejs.dev/linter/rules/no-mismatched-accessor-types
+	 */
+	noMismatchedAccessorTypes?: NoMismatchedAccessorTypesConfiguration;
+	/**
+	 * Use an empty value of the same type as the other branch when spreading a conditional expression into an array.
+	 * See https://biomejs.dev/linter/rules/no-mismatched-array-spread-fallback
+	 */
+	noMismatchedArraySpreadFallback?: NoMismatchedArraySpreadFallbackConfiguration;
 	/**
 	 * Disallow checking a map for one key and then using a different key.
 	 * See https://biomejs.dev/linter/rules/no-mismatched-map-key
@@ -4427,6 +4447,11 @@ export interface Nursery {
 	 */
 	useFlatMathMinMax?: UseFlatMathMinMaxConfiguration;
 	/**
+	 * Require an explicit, valid method attribute on every \<form> element.
+	 * See https://biomejs.dev/linter/rules/use-form-method
+	 */
+	useFormMethod?: UseFormMethodConfiguration;
+	/**
 	 * Require a name for the jobs of GitHub Actions workflows.
 	 * See https://biomejs.dev/linter/rules/use-github-actions-workflow-job-name
 	 */
@@ -4677,6 +4702,11 @@ export interface Nursery {
 	 */
 	useSvelteStoreInitialValue?: UseSvelteStoreInitialValueConfiguration;
 	/**
+	 * Require a non-empty viewBox attribute on \<svg> elements.
+	 * See https://biomejs.dev/linter/rules/use-svg-view-box
+	 */
+	useSvgViewBox?: UseSvgViewBoxConfiguration;
+	/**
 	 * Enforce using fewer Tailwind utilities instead of multiple utilities that are functionally the same.
 	 * See https://biomejs.dev/linter/rules/use-tailwind-shorthand-classes
 	 */
@@ -4846,6 +4876,11 @@ export interface Nursery {
 	 * See https://biomejs.dev/linter/rules/use-vue-emits-validator-return
 	 */
 	useVueEmitsValidatorReturn?: UseVueEmitsValidatorReturnConfiguration;
+	/**
+	 * Require Vue components to declare which properties parent components can access.
+	 * See https://biomejs.dev/linter/rules/use-vue-expose
+	 */
+	useVueExpose?: UseVueExposeConfiguration;
 	/**
 	 * Require specific variable names for the results of defineProps(), defineEmits(), defineSlots(), useSlots() and useAttrs().
 	 * See https://biomejs.dev/linter/rules/use-vue-macro-variable-name
@@ -6944,6 +6979,8 @@ export type NoArrayMethodsOnArgumentsConfiguration =
 	RulePlainConfiguration | RuleWithNoArrayMethodsOnArgumentsOptions;
 export type NoArrayReduceConfiguration =
 	RulePlainConfiguration | RuleWithNoArrayReduceOptions;
+export type NoArrayReverseConfiguration =
+	RulePlainConfiguration | RuleWithNoArrayReverseOptions;
 export type NoArraySortForMinMaxConfiguration =
 	RulePlainConfiguration | RuleWithNoArraySortForMinMaxOptions;
 export type NoAstroComponentDefaultExportConfiguration =
@@ -7008,6 +7045,8 @@ export type NoDuplicateExportsConfiguration =
 	RulePlainConfiguration | RuleWithNoDuplicateExportsOptions;
 export type NoDuplicateIfBranchesConfiguration =
 	RulePlainConfiguration | RuleWithNoDuplicateIfBranchesOptions;
+export type NoDuplicateLogicalOperandsConfiguration =
+	RulePlainConfiguration | RuleWithNoDuplicateLogicalOperandsOptions;
 export type NoDuplicateMapKeysConfiguration =
 	RulePlainConfiguration | RuleWithNoDuplicateMapKeysOptions;
 export type NoDuplicateTypeConstituentsConfiguration =
@@ -7068,6 +7107,10 @@ export type NoMisleadingLineBreaksConfiguration =
 	RulePlainConfiguration | RuleWithNoMisleadingLineBreaksOptions;
 export type NoMisleadingReturnTypeConfiguration =
 	RulePlainConfiguration | RuleWithNoMisleadingReturnTypeOptions;
+export type NoMismatchedAccessorTypesConfiguration =
+	RulePlainConfiguration | RuleWithNoMismatchedAccessorTypesOptions;
+export type NoMismatchedArraySpreadFallbackConfiguration =
+	RulePlainConfiguration | RuleWithNoMismatchedArraySpreadFallbackOptions;
 export type NoMismatchedMapKeyConfiguration =
 	RulePlainConfiguration | RuleWithNoMismatchedMapKeyOptions;
 export type NoMisplacedListElementsConfiguration =
@@ -7527,6 +7570,8 @@ export type UseFencedCodeLanguageConfiguration =
 	RulePlainConfiguration | RuleWithUseFencedCodeLanguageOptions;
 export type UseFlatMathMinMaxConfiguration =
 	RulePlainConfiguration | RuleWithUseFlatMathMinMaxOptions;
+export type UseFormMethodConfiguration =
+	RulePlainConfiguration | RuleWithUseFormMethodOptions;
 export type UseGithubActionsWorkflowJobNameConfiguration =
 	RulePlainConfiguration | RuleWithUseGithubActionsWorkflowJobNameOptions;
 export type UseGithubActionsWorkflowNameConfiguration =
@@ -7627,6 +7672,8 @@ export type UseSvelteShorthandDirectiveConfiguration =
 	RulePlainConfiguration | RuleWithUseSvelteShorthandDirectiveOptions;
 export type UseSvelteStoreInitialValueConfiguration =
 	RulePlainConfiguration | RuleWithUseSvelteStoreInitialValueOptions;
+export type UseSvgViewBoxConfiguration =
+	RulePlainConfiguration | RuleWithUseSvgViewBoxOptions;
 export type UseTailwindShorthandClassesConfiguration =
 	RulePlainConfiguration | RuleWithUseTailwindShorthandClassesOptions;
 export type UseTailwindSortedClassesConfiguration =
@@ -7698,6 +7745,8 @@ export type UseVueEmitValidatorConfiguration =
 	RulePlainConfiguration | RuleWithUseVueEmitValidatorOptions;
 export type UseVueEmitsValidatorReturnConfiguration =
 	RulePlainConfiguration | RuleWithUseVueEmitsValidatorReturnOptions;
+export type UseVueExposeConfiguration =
+	RulePlainConfiguration | RuleWithUseVueExposeOptions;
 export type UseVueMacroVariableNameConfiguration =
 	RulePlainConfiguration | RuleWithUseVueMacroVariableNameOptions;
 export type UseVueMatchingComponentFileNameConfiguration =
@@ -9583,6 +9632,14 @@ export interface RuleWithNoArrayReduceOptions {
 	level: RulePlainConfiguration;
 	options?: NoArrayReduceOptions;
 }
+export interface RuleWithNoArrayReverseOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: NoArrayReverseOptions;
+}
 export interface RuleWithNoArraySortForMinMaxOptions {
 	/**
 	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
@@ -9755,6 +9812,14 @@ export interface RuleWithNoDuplicateIfBranchesOptions {
 	level: RulePlainConfiguration;
 	options?: NoDuplicateIfBranchesOptions;
 }
+export interface RuleWithNoDuplicateLogicalOperandsOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: NoDuplicateLogicalOperandsOptions;
+}
 export interface RuleWithNoDuplicateMapKeysOptions {
 	level: RulePlainConfiguration;
 	options?: NoDuplicateMapKeysOptions;
@@ -9906,6 +9971,18 @@ export interface RuleWithNoMisleadingLineBreaksOptions {
 export interface RuleWithNoMisleadingReturnTypeOptions {
 	level: RulePlainConfiguration;
 	options?: NoMisleadingReturnTypeOptions;
+}
+export interface RuleWithNoMismatchedAccessorTypesOptions {
+	level: RulePlainConfiguration;
+	options?: NoMismatchedAccessorTypesOptions;
+}
+export interface RuleWithNoMismatchedArraySpreadFallbackOptions {
+	/**
+	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
+	 */
+	fix?: FixKind;
+	level: RulePlainConfiguration;
+	options?: NoMismatchedArraySpreadFallbackOptions;
 }
 export interface RuleWithNoMismatchedMapKeyOptions {
 	level: RulePlainConfiguration;
@@ -11143,6 +11220,10 @@ export interface RuleWithUseFlatMathMinMaxOptions {
 	level: RulePlainConfiguration;
 	options?: UseFlatMathMinMaxOptions;
 }
+export interface RuleWithUseFormMethodOptions {
+	level: RulePlainConfiguration;
+	options?: UseFormMethodOptions;
+}
 export interface RuleWithUseGithubActionsWorkflowJobNameOptions {
 	level: RulePlainConfiguration;
 	options?: UseGithubActionsWorkflowJobNameOptions;
@@ -11415,6 +11496,10 @@ export interface RuleWithUseSvelteStoreInitialValueOptions {
 	level: RulePlainConfiguration;
 	options?: UseSvelteStoreInitialValueOptions;
 }
+export interface RuleWithUseSvgViewBoxOptions {
+	level: RulePlainConfiguration;
+	options?: UseSvgViewBoxOptions;
+}
 export interface RuleWithUseTailwindShorthandClassesOptions {
 	/**
 	 * Controls the applicability of the rule's fix. `none` suppresses the fix, while `safe` and `unsafe` reclassify its applicability. This setting does not change the fix itself.
@@ -11622,6 +11707,10 @@ export interface RuleWithUseVueEmitValidatorOptions {
 export interface RuleWithUseVueEmitsValidatorReturnOptions {
 	level: RulePlainConfiguration;
 	options?: UseVueEmitsValidatorReturnOptions;
+}
+export interface RuleWithUseVueExposeOptions {
+	level: RulePlainConfiguration;
+	options?: UseVueExposeOptions;
 }
 export interface RuleWithUseVueMacroVariableNameOptions {
 	/**
@@ -13732,6 +13821,13 @@ export type NoArgumentsCallerOrCalleeOptions = {};
 export type NoArrayDeleteOptions = {};
 export type NoArrayMethodsOnArgumentsOptions = {};
 export type NoArrayReduceOptions = {};
+export interface NoArrayReverseOptions {
+	/**
+	 * Allow `reverse()` calls whose return value isn't used, such as `array.reverse();`.
+	 * Enabled by default.
+	 */
+	allowExpressionStatement?: boolean;
+}
 export type NoArraySortForMinMaxOptions = {};
 export type NoAstroComponentDefaultExportOptions = {};
 export type NoAstroConflictingSetDirectivesOptions = {};
@@ -13777,6 +13873,7 @@ export interface NoDrizzleDbObjectInsideTransactionOptions {
 }
 export type NoDuplicateExportsOptions = {};
 export type NoDuplicateIfBranchesOptions = {};
+export type NoDuplicateLogicalOperandsOptions = {};
 export type NoDuplicateMapKeysOptions = {};
 export interface NoDuplicateTypeConstituentsOptions {
 	/**
@@ -13964,6 +14061,8 @@ export interface NoMapSpreadOptions {
 export type NoMeaninglessVoidOperatorOptions = {};
 export type NoMisleadingLineBreaksOptions = {};
 export type NoMisleadingReturnTypeOptions = {};
+export type NoMismatchedAccessorTypesOptions = {};
+export type NoMismatchedArraySpreadFallbackOptions = {};
 export type NoMismatchedMapKeyOptions = {};
 export type NoMisplacedListElementsOptions = {};
 export type NoMissingScssInterpolationOptions = {};
@@ -14568,6 +14667,7 @@ export interface UseFencedCodeLanguageOptions {
 	languageOnly?: boolean;
 }
 export type UseFlatMathMinMaxOptions = {};
+export type UseFormMethodOptions = {};
 export type UseGithubActionsWorkflowJobNameOptions = {};
 export type UseGithubActionsWorkflowNameOptions = {};
 export type UseGithubActionsWorkflowStepNameOptions = {};
@@ -14725,6 +14825,7 @@ export type UseSvelteReactiveClassesOptions = {};
 export type UseSvelteRequireEachKeyOptions = {};
 export type UseSvelteShorthandDirectiveOptions = {};
 export type UseSvelteStoreInitialValueOptions = {};
+export type UseSvgViewBoxOptions = {};
 export type UseTailwindShorthandClassesOptions = {};
 export type UseTailwindSortedClassesOptions = {};
 export type UseTailwindStaticClassStringsOptions = {};
@@ -14864,6 +14965,7 @@ export type UseVueDefineOptionsOptions = {};
 export type UseVueDefinePropsDestructuringOptions = {};
 export type UseVueEmitValidatorOptions = {};
 export type UseVueEmitsValidatorReturnOptions = {};
+export type UseVueExposeOptions = {};
 export interface UseVueMacroVariableNameOptions {
 	/**
 	 * The required name of the variable that stores the result of `defineEmits()`.
@@ -16440,6 +16542,7 @@ export type Category =
 	| "lint/nursery/noArrayDelete"
 	| "lint/nursery/noArrayMethodsOnArguments"
 	| "lint/nursery/noArrayReduce"
+	| "lint/nursery/noArrayReverse"
 	| "lint/nursery/noArraySortForMinMax"
 	| "lint/nursery/noAstroComponentDefaultExport"
 	| "lint/nursery/noAstroConflictingSetDirectives"
@@ -16478,6 +16581,7 @@ export type Category =
 	| "lint/nursery/noDuplicateExports"
 	| "lint/nursery/noDuplicateFieldDefinitionNames"
 	| "lint/nursery/noDuplicateIfBranches"
+	| "lint/nursery/noDuplicateLogicalOperands"
 	| "lint/nursery/noDuplicateMapKeys"
 	| "lint/nursery/noDuplicateSelectors"
 	| "lint/nursery/noDuplicateTypeConstituents"
@@ -16514,6 +16618,8 @@ export type Category =
 	| "lint/nursery/noMeaninglessVoidOperator"
 	| "lint/nursery/noMisleadingLineBreaks"
 	| "lint/nursery/noMisleadingReturnType"
+	| "lint/nursery/noMismatchedAccessorTypes"
+	| "lint/nursery/noMismatchedArraySpreadFallback"
 	| "lint/nursery/noMismatchedMapKey"
 	| "lint/nursery/noMisplacedListElements"
 	| "lint/nursery/noMissingGenericFamilyKeyword"
@@ -16766,6 +16872,7 @@ export type Category =
 	| "lint/nursery/useFencedCodeLanguage"
 	| "lint/nursery/useFind"
 	| "lint/nursery/useFlatMathMinMax"
+	| "lint/nursery/useFormMethod"
 	| "lint/nursery/useGithubActionsWorkflowName"
 	| "lint/nursery/useGithubActionsWorkflowJobName"
 	| "lint/nursery/useGithubActionsWorkflowStepName"
@@ -16823,6 +16930,7 @@ export type Category =
 	| "lint/nursery/useSvelteRequireEachKey"
 	| "lint/nursery/useSvelteShorthandDirective"
 	| "lint/nursery/useSvelteStoreInitialValue"
+	| "lint/nursery/useSvgViewBox"
 	| "lint/nursery/useTailwindShorthandClasses"
 	| "lint/nursery/useTailwindSortedClasses"
 	| "lint/nursery/useTailwindStaticClassStrings"
@@ -16863,6 +16971,7 @@ export type Category =
 	| "lint/nursery/useVueDefinePropsDestructuring"
 	| "lint/nursery/useVueEmitValidator"
 	| "lint/nursery/useVueEmitsValidatorReturn"
+	| "lint/nursery/useVueExpose"
 	| "lint/nursery/useVueMacroVariableName"
 	| "lint/nursery/useVueMatchingComponentFileName"
 	| "lint/nursery/useVueNextTickPromise"
