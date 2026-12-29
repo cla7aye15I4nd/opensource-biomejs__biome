@@ -2,7 +2,7 @@ use crate::CliDiagnostic;
 use crate::changed::get_changed_files;
 use crate::cli_options::{CliOptions, CliReporter, CliReporterKind};
 use crate::runner::execution::{AnalyzerSelectors, Execution, ExecutionEnvironment, VcsTargeted};
-use crate::runner::impls::commands::traversal::{LoadEditorConfig, TraversalCommand};
+use crate::runner::impls::commands::traversal::TraversalCommand;
 use crate::runner::impls::executions::summary_verb::SummaryVerbExecution;
 use biome_configuration::analyzer::AnalyzerSelector;
 use biome_configuration::analyzer::LinterEnabled;
@@ -17,6 +17,7 @@ use biome_console::{Console, MarkupBuf};
 use biome_deserialize::Merge;
 use biome_diagnostics::{Category, category};
 use biome_fs::FileSystem;
+use biome_service::configuration::ProjectScanComputer;
 use biome_service::workspace::ScanKind;
 use biome_service::{Workspace, WorkspaceError};
 use camino::Utf8PathBuf;
@@ -57,6 +58,12 @@ struct CiExecution {
 }
 
 impl Execution for CiExecution {
+    fn scan_kind(&self, computer: ProjectScanComputer) -> ScanKind {
+        computer
+            .with_rule_selectors(self.skip.as_ref(), self.only.as_ref())
+            .compute()
+    }
+
     fn is_vcs_targeted(&self) -> bool {
         self.vcs_targeted.changed || self.vcs_targeted.staged
     }
@@ -106,15 +113,6 @@ impl Execution for CiExecution {
     }
 }
 
-impl LoadEditorConfig for CiCommandPayload {
-    fn should_load_editor_config(&self, fs_configuration: &Configuration) -> bool {
-        self.configuration
-            .as_ref()
-            .is_some_and(|c| c.use_editorconfig())
-            || fs_configuration.use_editorconfig()
-    }
-}
-
 impl TraversalCommand for CiCommandPayload {
     fn command_name(&self) -> &'static str {
         "ci"
@@ -140,17 +138,13 @@ impl TraversalCommand for CiCommandPayload {
         }))
     }
 
-    fn merge_configuration(
+    fn configuration_overrides(
         &mut self,
-        loaded_configuration: Configuration,
-        loaded_directory: Option<Utf8PathBuf>,
+        _loaded_configuration: &Configuration,
+        _loaded_directory: Option<Utf8PathBuf>,
         _loaded_file: Option<Utf8PathBuf>,
-
-        fs: &dyn FileSystem,
-        _console: &mut dyn Console,
     ) -> Result<Configuration, WorkspaceError> {
-        let mut configuration =
-            self.combine_configuration(loaded_directory, loaded_configuration, fs)?;
+        let mut configuration = Configuration::default();
 
         let formatter = configuration
             .formatter
